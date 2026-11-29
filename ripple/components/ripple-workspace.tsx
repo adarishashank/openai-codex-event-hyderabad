@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Activity, AlertCircle, ArrowUpRight, Check, CheckCheck, ChevronDown, CircleHelp, Download, FileText, CalendarDays, FolderOpen, GitBranch, Layers3, LoaderCircle, LockKeyhole, Plus, RotateCcw, ScanLine, Settings2, ShieldCheck, Sparkles, Trash2, Upload, X } from "lucide-react";
 import { SAMPLE_FILES, SAMPLE_PROPOSAL, SAMPLE_REQUEST, isSampleBundle } from "@/lib/sample";
-import { applyEdits, MAX_FILES, validateFiles, validateProposal } from "@/lib/engine";
+import { applyEdits, MAX_FILES, validateFiles, validateProposal, validateSelection } from "@/lib/engine";
 import type { Analysis, ChangeStatus, DocumentFile } from "@/lib/types";
 
 const SESSION_URL = "https://entire.com/gh/adarishashank/openai-codex-event-hyderabad/session/01a225ff-a323-7451-8e29-b49daac3bd83";
@@ -95,8 +95,12 @@ export default function RippleWorkspace() {
   }
   function updateStatus(ids: string[], status: ChangeStatus) {
     if (!analysis) return;
+    const edits = analysis.edits.map(edit => ids.includes(edit.id) ? { ...edit, status } : edit);
+    const problems = validateSelection(files, edits);
+    if (problems.length) { setError(problems.join(" ")); return; }
+    setError("");
     setHistory(old => [...old, { analysis, decisions: keptDecisions }]);
-    setAnalysis({ ...analysis, edits: analysis.edits.map(edit => ids.includes(edit.id) ? { ...edit, status } : edit) });
+    setAnalysis({ ...analysis, edits });
   }
   function keepDecision(id: string) {
     if (!analysis) return;

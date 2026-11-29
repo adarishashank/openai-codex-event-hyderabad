@@ -23,3 +23,19 @@
   UI verification will use the private hosted version.
 - User supplied an OpenAI key. Configured it as a hosted secret and in an ignored,
   permission-restricted local development file. The value is excluded from Git.
+
+## V0.2 — Live change engine
+
+- Added a server-side OpenAI Responses integration using strict structured output,
+  bounded inputs, timeout handling, and no response persistence (`store: false`).
+- Added exact-match and overlap checks plus calendar parsing, date validation,
+  identifier/timezone preservation, and protection against invalid partial edits.
+- Recurring event date edits are explicitly excluded from this prototype.
+- A real API request returned HTTP 200 and five valid edits across the sample
+  bundle, including the correct 04:30–06:30 UTC calendar time.
+- The live model omitted the catering question. Added a conservative deadline
+  scan that flags unchanged deadlines for human review without rewriting them.
+- Checks: 15 engine/API tests passed; TypeScript and the Worker production build
+  passed before the deadline-scan follow-up. Final checks will cover that change.
+- Published the V0.1 transcript checkpoint `c42d30a2fd91` after verifying that
+  the supplied API key is absent from all checkpoint file contents.

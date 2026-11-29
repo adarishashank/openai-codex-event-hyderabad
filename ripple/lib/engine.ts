@@ -1,4 +1,5 @@
 import type { DocumentFile, Proposal, ValidatedEdit, Analysis } from "./types";
+import { parseCalendar, validateCalendarChange } from "./calendar.ts";
 
 export const MAX_FILES = 12;
 export const MAX_FILE_BYTES = 80_000;
@@ -15,6 +16,9 @@ export function validateFiles(files: DocumentFile[]): string[] {
     if (!/\.(txt|md|ics)$/i.test(file.name) || /[\/\\\x00-\x1f]/.test(file.name) || file.name.length > 160) issues.push(`Unsupported filename: ${file.name.slice(0, 160)}`);
     if (!file.content.trim()) issues.push(`${file.name} is empty.`);
     if (file.content.includes("\0")) issues.push(`${file.name} contains binary content.`);
+    if (file.name.toLowerCase().endsWith(".ics")) {
+      try { parseCalendar(file.content); } catch (error) { issues.push(`${file.name}: ${error instanceof Error ? error.message : "Invalid calendar."}`); }
+    }
     const size = encoder.encode(file.content).length;
     if (size > MAX_FILE_BYTES) issues.push(`${file.name} exceeds 80 KB.`);
     bytes += size;
@@ -45,7 +49,28 @@ export function validateProposal(proposal: Proposal, files: DocumentFile[], requ
     ids.add(candidate.id);
     edits.push({ ...candidate, start, end, status: "pending" });
   }
-  return { summary: proposal.summary, edits, decisions: proposal.decisions.filter(d => files.some(f => f.id === d.fileId)), warnings, source, request };
+  const invalidCalendarIds = new Set<string>();
+  for (const file of files.filter(f => f.name.toLowerCase().endsWith(".ics"))) {
+    try { validateCalendarChange(file.content, applyEdits(file, edits.map(e => ({ ...e, status: "accepted" })))); }
+    catch (error) { invalidCalendarIds.add(file.id); warnings.push(`${file.name}: ${error instanceof Error ? error.message : "Calendar validation failed."} Its edits were excluded.`); }
+  }
+  const validated = edits.filter(e => !invalidCalendarIds.has(e.fileId));
+  const decisions = proposal.decisions.filter(d => files.some(f => f.id === d.fileId));
+  // A conservative second pass catches unchanged deadlines the model may omit.
+  // It asks a question; it never guesses a replacement date.
+  const scheduleChanged = validated.some(e => /\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|\d{8}T\d{6})\b/i.test(e.before + " " + e.after));
+  if (scheduleChanged) {
+    for (const file of files) {
+      file.content.split(/\r?\n/).forEach((rawLine, index) => {
+        const line = rawLine.trim().replace(/^[-*]\s+/, "");
+        if (!/\b(?:deadline|due|rsvp|confirmation)\b/i.test(line) || !line) return;
+        const wasChanged = validated.some(e => e.fileId === file.id && e.before.includes(line) && !e.after.includes(line));
+        const alreadyFlagged = decisions.some(d => d.fileId === file.id && (d.context.includes(line) || line.includes(d.context)));
+        if (!wasChanged && !alreadyFlagged && decisions.length < 20) decisions.push({ id: `deadline-${file.id}-${index}`, fileId: file.id, question: "Does this deadline need to move too?", context: line });
+      });
+    }
+  }
+  return { summary: proposal.summary, edits: validated, decisions, warnings, source, request };
 }
 
 export function applyEdits(file: DocumentFile, edits: ValidatedEdit[]): string {
@@ -58,4 +83,15 @@ export function applyEdits(file: DocumentFile, edits: ValidatedEdit[]): string {
     boundary = edit.start;
   }
   return content;
+}
+
+export function validateSelection(files: DocumentFile[], edits: ValidatedEdit[]): string[] {
+  const errors: string[] = [];
+  for (const file of files) {
+    try {
+      const updated = applyEdits(file, edits);
+      if (file.name.toLowerCase().endsWith(".ics")) validateCalendarChange(file.content, updated);
+    } catch (error) { errors.push(`${file.name}: ${error instanceof Error ? error.message : "Invalid edit selection."}`); }
+  }
+  return errors;
 }
