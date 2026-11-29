@@ -88,6 +88,16 @@ checkpoint exports. Each file is limited to 10 MB, with 20 files / 30 MB per imp
 See [research/FEATURE.md](research/FEATURE.md). Reproduce the limited public-site
 scrape with `node scripts/scrape-entire.mjs`. It records headings and source URLs.
 
+## Guide and video
+
+Read the [complete guide](docs/COMPLETE-GUIDE.md) for every current feature,
+import formats, practical uses, Brain setup, troubleshooting and a clearly
+separated roadmap. The [media guide](media/README.md) explains how to regenerate
+the animated walkthrough, Indian English narration, local Whisper captions and
+PDF. Media generation has separate optional Python dependencies; the app remains
+dependency-free. Generated media, private exports and model weights are not
+committed to this repository.
+
 ## Publish
 
 `dist/` is the authored static application (no build step). The tracked

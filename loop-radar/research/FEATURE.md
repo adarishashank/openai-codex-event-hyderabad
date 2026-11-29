@@ -4,8 +4,10 @@ Research date: 2026-11-29. This is a bounded 30-minute prototype, not a claim of
 global product novelty or an official Entire integration.
 
 Entire already covers code hosting, session capture, shared memory, code/session
-search, Trails with review gates, and team updates. Building another transcript
-viewer or handoff summary would overlap its documented product.
+search, Trails with review gates, and team updates. The installed Brain v0.5.1
+also exposes `entire brain patterns` for repeated work (task, procedure, risk,
+practice and theme). Building general pattern analysis, another transcript viewer
+or another handoff summary would overlap existing functionality.
 
 | Public source inspected | Documented capability | Opportunity used here |
 | --- | --- | --- |
@@ -14,9 +16,11 @@ viewer or handoff summary would overlap its documented product.
 | [Dispatches](https://docs.entire.com/guides/dispatches/overview) | Shareable summaries of sessions and commits | Produce a precise failure-pattern report |
 | [Continuous Memory](https://docs.entire.com/guides/brain/overview) | Reuse decisions and lessons across agents | Show the command-level evidence for a potential lesson |
 
-I did not find a dedicated recurring-failure ranking dashboard in these pages or
-the documentation index. That is a research finding, not proof that Entire has
-no such capability in a private release, plugin, or another part of the product.
+The bounded four-page scrape did not establish product-wide feature absence.
+Loop Radar's narrower opportunity is a browser-local exact-shell-failure queue,
+transparent repeat counts, attempt evidence and portable reports. Its distinction
+is this workflow, not a claim that Entire lacks pattern analysis. See the
+[complete guide](../docs/COMPLETE-GUIDE.md) for the updated comparison and roadmap.
 
 ## Demo
 
