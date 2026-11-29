@@ -59,3 +59,24 @@ timeline reveals and scene transitions. No music is used, keeping speech clear.
 
 Verify the complete MP4 decodes, inspect preview frames from every chapter,
 review caption timing, inspect all PDF pages and retain the model checksums.
+
+## Short LinkedIn teaser
+
+`linkedin-scenes.json` is a separate short script for a 1080 x 1350, 30 fps
+portrait MP4. `build_linkedin.py` generates the Indian English narration,
+Whisper-timed captions, original quiet synthesized sound bed, animated video,
+thumbnail, suggested post and plain-English product explanation.
+
+```sh
+/tmp/loop-radar-media/bin/python media/build_linkedin.py \
+  --out /path/to/deliverables/linkedin \
+  --models /path/to/deliverables/models all
+```
+
+Run `audio`, `captions`, `render` or `package` instead of `all` to rebuild one
+stage. The audio stage requires network access; the remaining stages run locally.
+Caption caches are checked against each audio file's hash before reuse. Upload
+the finished MP4 to LinkedIn with the provided thumbnail; captions are already
+visible in the image. The optional SRT is also included. Nothing is posted by
+these scripts. The explainer distinguishes the working repository-to-Brain
+connection from a proposed live connection between the app and Entire.

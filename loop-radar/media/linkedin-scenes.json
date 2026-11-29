@@ -1,0 +1,9 @@
+[
+  {"kind":"hook","title":"Same command.\nSame error.\nAgain?","narration":"Same command, same error. Again?"},
+  {"kind":"flow","title":"Meet Loop Radar.","narration":"Entire saves coding history. Loop Radar finds repeated failures in exported sessions."},
+  {"kind":"timeline","title":"See the pattern.","narration":"Inspect the attempts. Spot a later pass. Choose your next check."},
+  {"kind":"environment","title":"Check the setup.","narration":"Busy port? Missing dependency? Check the environment before changing more code."},
+  {"kind":"privacy","title":"Your logs.\nYour browser.","narration":"Your session data stays in your browser. No upload. No API key."},
+  {"kind":"built","title":"Built with Codex.","narration":"Built with Codex. An independent companion for Entire."},
+  {"kind":"close","title":"What gets your\ncoding agent stuck?","narration":"What gets your coding agent stuck? Tell me in the comments."}
+]
