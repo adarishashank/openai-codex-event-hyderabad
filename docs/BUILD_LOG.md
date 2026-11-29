@@ -10,3 +10,16 @@
   real transcript through `entire session attach`.
 - No OpenAI API key is set in the execution environment. Live integration will
   expose a clear configuration path; the sample demo will be labeled explicitly.
+
+## V0.1 — Review workspace
+
+- Added a responsive Ripple workspace with file import, a three-file sample,
+  exact before/after cards, per-edit accept/skip, bulk acceptance, undo, and previews.
+- Sample analysis is explicitly labeled and makes no model call.
+- Originals remain immutable; accepted edits are derived from validated spans.
+- Added an explicit catering-deadline question instead of silently moving it.
+- Check: TypeScript completed successfully (`tsc --noEmit`).
+- Local browser preview is blocked by the sandbox's `listen EPERM` restriction.
+  UI verification will use the private hosted version.
+- User supplied an OpenAI key. Configured it as a hosted secret and in an ignored,
+  permission-restricted local development file. The value is excluded from Git.
