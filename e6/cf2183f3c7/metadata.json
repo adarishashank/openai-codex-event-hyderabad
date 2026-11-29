@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.13.5",
+  "checkpoint_id": "e6cf2183f3c7",
+  "strategy": "manual-commit",
+  "checkpoints_count": 9,
+  "files_touched": null,
+  "sessions": [
+    {
+      "metadata": "/e6/cf2183f3c7/0/metadata.json",
+      "transcript": "/e6/cf2183f3c7/0/full.jsonl",
+      "compact_transcript": "/e6/cf2183f3c7/0/transcript.jsonl",
+      "content_hash": "/e6/cf2183f3c7/0/content_hash.txt",
+      "prompt": "/e6/cf2183f3c7/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 307248,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 14098304,
+    "output_tokens": 42808,
+    "api_call_count": 100
+  },
+  "redaction": {
+    "replacements": 679,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 8,
+      "credentialed_uri": 0,
+      "entropy": 678,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "linked_commits": [
+    {
+      "sha": "3a6899f0b235b50b684dd8815a1c3904dfb2ca95",
+      "repo": "gh/adarishashank/openai-codex-event-hyderabad"
+    }
+  ]
+}
