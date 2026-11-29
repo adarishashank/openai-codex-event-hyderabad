@@ -166,6 +166,11 @@ use `--full` when you need the conversation. Treat uploaded transcripts as
 public when the checkpoint destination is this public repository. Entire's
 secret redaction is best effort.
 
+This repository includes an additional rule for Sites repository tokens in
+`.entire/settings.json`. Keep it when updating configuration. Entire supports
+[custom redaction rules](https://entire.com/blog/introducing-user-defined-redaction),
+but still inspect the recorded content before uploading: provider formats change.
+
 Push the branch once the code and session contents are ready to publish:
 
 ```sh

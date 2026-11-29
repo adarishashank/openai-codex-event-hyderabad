@@ -5,6 +5,11 @@
   },
   "absolute_git_hook_path": true,
   "telemetry": false,
+  "redaction": {
+    "custom_redactions": {
+      "sites_repository_token": "art_[A-Za-z0-9_-]{40,}"
+    }
+  },
   "checkpoints": {
     "primary": {
       "type": "git-branch"

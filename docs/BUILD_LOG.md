@@ -85,3 +85,17 @@
   dependencies and the ignored, permission-restricted key file are ready.
 - The final documentation and this actual transcript are being attached and
   uploaded as a final delivery checkpoint, in addition to the version checkpoints.
+
+## Session credential check
+
+- Final delivery checkpoint: `f0b7c78fe9a1`, linked to `408099c`.
+- A broader credential check found that Entire's default redaction had missed
+  two temporary Sites repository tokens in earlier raw transcript records. Both
+  were already expired (07:55 and 08:18 UTC); the OpenAI API key remained redacted.
+- Replaced six token occurrences in four current checkpoint files with
+  `REDACTED`, refreshed their content hashes, and added a checkpoint-branch
+  correction commit. This was a normal forward commit; historical Git objects
+  were not rewritten and can still contain the expired tokens.
+- Added an Entire custom redaction rule for the Sites token format to protect
+  future captures. The final scan checked 27 checkpoint files against all three
+  observed credentials and found no literal matches in the current branch tree.
