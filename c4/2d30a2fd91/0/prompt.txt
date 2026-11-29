@@ -1,0 +1,1 @@
+Build Ripple, firsgt plan properly build version by version and log everything in Session
