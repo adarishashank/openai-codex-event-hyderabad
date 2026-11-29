@@ -1,0 +1,49 @@
+{
+  "sources": [
+    {
+      "url": "https://entire.com/",
+      "fetchedAt": "2026-11-29T08:18:02.067Z",
+      "httpStatus": 200,
+      "title": "The Git forge for agent-human collaboration",
+      "headingCount": 29,
+      "mentionedFeatures": [
+        "Trails",
+        "Continuous Memory",
+        "Agentic Search",
+        "token usage",
+        "tool calls"
+      ]
+    },
+    {
+      "url": "https://docs.entire.com/guides/sessions/sessions-in-entire-com.md",
+      "fetchedAt": "2026-11-29T08:18:02.154Z",
+      "httpStatus": 200,
+      "title": "Sessions in entire.com",
+      "headingCount": 6,
+      "mentionedFeatures": [
+        "Session Timeline",
+        "token usage",
+        "attribution",
+        "tool calls"
+      ]
+    },
+    {
+      "url": "https://docs.entire.com/guides/dispatches/overview.md",
+      "fetchedAt": "2026-11-29T08:18:02.175Z",
+      "httpStatus": 200,
+      "title": "Dispatches",
+      "headingCount": 6,
+      "mentionedFeatures": [
+        "Dispatches"
+      ]
+    },
+    {
+      "url": "https://docs.entire.com/guides/brain/overview.md",
+      "fetchedAt": "2026-11-29T08:18:02.233Z",
+      "httpStatus": 200,
+      "title": "Overview",
+      "headingCount": 10,
+      "mentionedFeatures": []
+    }
+  ]
+}
