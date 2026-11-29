@@ -2,6 +2,16 @@
 
 Code, demos, notes, and resources for the OpenAI Codex event in Hyderabad.
 
+## Ripple
+
+**One change. Everything in sync.** Upload text, Markdown, and calendar files,
+describe a change, review coordinated edits, and export an approved bundle.
+
+- [Application setup and checks](ripple/README.md)
+- [One-hour version plan](docs/RIPPLE_PLAN.md)
+- [Build log](docs/BUILD_LOG.md)
+- [60-second event demo](docs/DEMO.md)
+
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch, commit, push, pull request,
 and Entire session-recording workflow.
 

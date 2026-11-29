@@ -55,10 +55,14 @@ export function validateProposal(proposal: Proposal, files: DocumentFile[], requ
     catch (error) { invalidCalendarIds.add(file.id); warnings.push(`${file.name}: ${error instanceof Error ? error.message : "Calendar validation failed."} Its edits were excluded.`); }
   }
   const validated = edits.filter(e => !invalidCalendarIds.has(e.fileId));
-  const decisions = proposal.decisions.filter(d => files.some(f => f.id === d.fileId));
+  const decisionIds = new Set<string>();
+  const decisions = proposal.decisions.filter(d => {
+    if (!files.some(f => f.id === d.fileId) || decisionIds.has(d.id)) return false;
+    decisionIds.add(d.id); return true;
+  });
   // A conservative second pass catches unchanged deadlines the model may omit.
   // It asks a question; it never guesses a replacement date.
-  const scheduleChanged = validated.some(e => /\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|\d{8}T\d{6})\b/i.test(e.before + " " + e.after));
+  const scheduleChanged = validated.some(e => /\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|\d{8}T\d{6}Z?)\b/i.test(e.before + " " + e.after));
   if (scheduleChanged) {
     for (const file of files) {
       file.content.split(/\r?\n/).forEach((rawLine, index) => {

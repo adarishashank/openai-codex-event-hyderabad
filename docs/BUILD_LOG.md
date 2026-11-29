@@ -39,3 +39,17 @@
   passed before the deadline-scan follow-up. Final checks will cover that change.
 - Published the V0.1 transcript checkpoint `c42d30a2fd91` after verifying that
   the supplied API key is absent from all checkpoint file contents.
+
+## V1.0 — Complete bundle workflow
+
+- Added ZIP export containing the revised files and a human-readable review report.
+- Pending/skipped edits and unresolved decisions retain original content; the
+  report explicitly records their status. Export filenames cannot contain paths.
+- Added export feedback, keyboard analysis shortcut, readable narrow-screen
+  layouts, and the event demo script.
+- Checks: 20 behavioral tests and TypeScript passed. ZIP interoperability was
+  verified with Python's independent ZIP reader, including CRCs and Unicode.
+- A real OpenAI response, passed through the final validator, yields five valid
+  edits, the catering decision, and no validation warnings.
+- V0.2 transcript checkpoint: `617f00a1a8a3`; secret scan passed before upload.
+- Packaging the private hosted app; browser checks and publication evidence follow.

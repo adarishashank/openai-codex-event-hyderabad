@@ -97,6 +97,15 @@ test('model responses handle refusals, incomplete output, and invalid JSON', () 
   assert.throws(() => parseOpenAIResponse({ status: 'incomplete', output: [] }), /complete/);
   assert.throws(() => parseOpenAIResponse({ status: 'completed', output: [{ content: [{ type: 'refusal' }] }] }), /could not propose/);
   assert.throws(() => parseOpenAIResponse({ status: 'completed', output: [{ content: [{ type: 'output_text', text: 'bad' }] }] }), /invalid proposal/);
+  assert.throws(() => parseOpenAIResponse({ status: 'completed', output: [null, { content: [null] }] }), /invalid proposal/);
+});
+
+test('duplicate decision IDs cannot create inconsistent review counts', () => {
+  const result = validateProposal({ ...proposal([edit]), decisions: [
+    { id:'decision',fileId:file.id,question:'Venue?',context:'Hall A' },
+    { id:'decision',fileId:file.id,question:'Venue again?',context:'Hall A' },
+  ] }, [file], 'Change day', 'openai');
+  assert.equal(result.decisions.length, 1);
 });
 
 test('live engine requests strict structured output without persisting responses', async () => {

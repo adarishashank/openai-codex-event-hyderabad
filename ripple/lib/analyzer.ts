@@ -38,9 +38,9 @@ export function buildOpenAIRequest(files: DocumentFile[], request: string, model
 export function parseOpenAIResponse(payload: unknown): Proposal {
   const response = payload as { status?: string; output?: { type?: string; content?: { type?: string; text?: string }[] }[] };
   if (response?.status !== "completed" || !Array.isArray(response.output)) throw new Error("OpenAI did not complete the analysis. Try a smaller bundle.");
-  const parts = response.output.flatMap(item => item.content ?? []);
-  if (parts.some(part => part.type === "refusal")) throw new Error("OpenAI could not propose edits for this request. Rephrase the change and try again.");
-  const raw = parts.filter(part => part.type === "output_text").map(part => part.text ?? "").join("");
+  const parts = response.output.flatMap(item => item && Array.isArray(item.content) ? item.content : []);
+  if (parts.some(part => part?.type === "refusal")) throw new Error("OpenAI could not propose edits for this request. Rephrase the change and try again.");
+  const raw = parts.filter(part => part?.type === "output_text" && typeof part.text === "string").map(part => part.text).join("");
   try { return proposalSchema.parse(JSON.parse(raw)); }
   catch { throw new Error("The AI returned an invalid proposal. No changes were applied; please retry."); }
 }
