@@ -12,7 +12,7 @@ Requires Node.js 22.13 or newer and npm.
 
 ```sh
 npm install
-cp .dev.vars.example .dev.vars
+cp -n .dev.vars.example .dev.vars
 # Set OPENAI_API_KEY in .dev.vars. Keep this ignored file private.
 npm run dev
 ```
@@ -68,7 +68,24 @@ per-user authorization and rate limits before opening it to a public audience.
 - `tests/`: behavioral validation and independent ZIP compatibility checks.
 
 Vinext builds the React app into a Cloudflare Worker. `.openai/hosting.json` binds
-the private Site; deployed secrets are configured through Sites, never in source.
+the private Site; runtime secrets are configured through Sites, never in source.
+
+## Event delivery status
+
+Versions 0.1, 0.2, and 1.0 are committed and pushed to GitHub. The application,
+20 behavioral tests, TypeScript check, and production build are complete. A real
+OpenAI request and final patch validation succeeded. The browser sample rendered
+and an individual edit was accepted; a full browser export flow and mobile layout
+were not verified in this restricted environment.
+
+The Site is created but **not deployed**. Automatic approval review blocked
+supplying the temporary hosting credential to Git because sandbox approvals are
+disabled. The agent environment also blocks binding a local preview server. Run
+the commands above in your own terminal to use the full app. The existing event
+checkout already has a private `.dev.vars` configured; do not overwrite it.
+
+The local release package is `outputs/ripple-v1.0.tar.gz` (generated, ignored by
+Git). It contains the production Worker and hosting manifest, without API keys.
 
 The parent repository's `docs/RIPPLE_PLAN.md`, `docs/BUILD_LOG.md`, and
 `docs/DEMO.md` record the version plan, evidence, and event walkthrough.

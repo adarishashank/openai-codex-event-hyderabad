@@ -88,9 +88,9 @@ staged. Run the checks relevant to what you changed. For documentation, verify
 commands, paths, and links. For application code, run the project's documented
 tests, lint, or build commands and exercise the affected workflow.
 
-The initial repository has no application or test runner. When adding one,
-document its setup and verification commands in the README. Do not claim a test
-passed unless you ran it.
+Ripple's application lives in `ripple/`. Run `npm test`, `npm run check`, and
+`npm run build` from that directory for application changes. See its README for
+setup. Do not claim a test passed unless you ran it.
 
 Keep credentials and generated artifacts out of commits. The repository already
 ignores `.env` files, dependency directories, and local Entire metadata. Review

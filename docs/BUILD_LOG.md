@@ -53,3 +53,35 @@
   edits, the catering decision, and no validation warnings.
 - V0.2 transcript checkpoint: `617f00a1a8a3`; secret scan passed before upload.
 - Packaging the private hosted app; browser checks and publication evidence follow.
+
+## Final verification and delivery — 2026-11-29 08:23 UTC
+
+- Core implementation and final checks finished inside the one-hour timebox.
+  Source milestones were pushed as `e7364f1` (v0.1), `716ab0c` (v0.2), and
+  `19c0731` (v1.0).
+- Final checks: 20/20 tests, TypeScript, production Worker/client build, and
+  staged whitespace validation passed. No application changes followed those
+  checks; this handoff only updates documentation.
+- A real OpenAI sample request returned HTTP 200. The final validator accepted
+  five edits across three files, preserved the calendar identity, converted
+  10 AM–noon IST to 04:30–06:30 UTC, and added the unmodified catering deadline
+  as a decision. No validation warnings remained.
+- An offline harness built from the actual React workspace rendered in Chrome.
+  Sample analysis showed seven edits, three affected files, and one decision.
+  Individual acceptance was observed. Native browser control became unreliable;
+  browser undo/export and mobile layout are not claimed as verified. The export
+  engine and ZIP format are covered by the automated behavioral checks.
+- The authenticated Entire page visibly showed all three version commits and
+  the redacted API-key message. V1.0 checkpoint `bb90af19bd4e` was pushed after
+  checking stored checkpoint contents for the supplied key.
+- Release package: `ripple/outputs/ripple-v1.0.tar.gz`, approximately 417 KB.
+  Source and compiled output were checked for the API key; it is absent.
+- Hosting remains incomplete. The private Site exists and its runtime secret is
+  configured, but no version was published. Automatic approval review rejected
+  providing the temporary hosting credential to Git because sandbox approvals
+  are disabled. No alternate path was used to bypass that rejection.
+- The local development server is also blocked inside this agent sandbox by
+  `listen EPERM`. The user can run `npm run dev` from `ripple/` in their terminal;
+  dependencies and the ignored, permission-restricted key file are ready.
+- The final documentation and this actual transcript are being attached and
+  uploaded as a final delivery checkpoint, in addition to the version checkpoints.
