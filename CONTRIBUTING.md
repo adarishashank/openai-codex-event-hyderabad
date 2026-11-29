@@ -151,6 +151,9 @@ After attachment, verify with `entire checkpoint explain --commit HEAD --short`.
 This repository is public. At the time this guide was written, Entire reports
 `origin` as the checkpoint sync destination with automatic pushing enabled.
 The separate `entire` Git remote does not by itself change that destination.
+This repository uses the `git-branch` backend to publish session data on
+`entire/checkpoints/v1`. Keep that checkpoint branch separate from `main`;
+GitHub may suggest a pull request for it, but it does not need to be merged.
 Check your own checkout's effective configuration:
 
 ```sh
@@ -176,6 +179,9 @@ checkpoints alongside the normal branch push. Inspect any errors and remaining
 outgoing checkpoints; a successful source-code push alone does not establish
 that the session uploaded. Resolve failures and retry through the supported
 workflow rather than disabling the hook.
+
+Finally, open the [Entire Sessions page](https://entire.com/gh/adarishashank/openai-codex-event-hyderabad/sessions)
+and verify that the recorded conversation is visible.
 
 ## 8. Open a pull request
 
